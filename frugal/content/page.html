@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@@TITLE@@</title>
+    <link rel="stylesheet" href="/fstatic/style.css" />
+    <script>
+      function getFormElements() {
+        var result = [];
+        document.querySelectorAll("[data-fv]").forEach((v) => {
+          result.push([
+            v.getAttribute("data-fv"),
+            v.type == "checkbox" ? v.checked : v.value,
+          ]);
+        });
+        return result;
+      }
+
+      function __handleButtonClick(
+        controllerIdx,
+        action,
+        args,
+        sameController
+      ) {
+        fetch("/_/", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            controller: window.__controllers[controllerIdx],
+            action: action,
+            args: args,
+            form: getFormElements(),
+          }),
+        })
+          .then((response) => response.text())
+          .then((data) => {
+            window.__sameController = sameController;
+            window.__currentContent = data;
+            document.getElementById("content").innerHTML = data;
+          });
+      }
+
+      function __setTitle(title) {
+        document.title = title;
+        document.querySelectorAll("[data-dynamic='title']").forEach((el) => {
+          el.innerText = title;
+        });
+      }
+
+      function __setCurrentRoute(route, title) {
+        if (history.replaceState) {
+          var state = {
+            content: window.__currentContent,
+            title: title,
+          };
+          if (!window.__sameController) {
+            window.history.replaceState(state, "", route);
+          }
+        }
+        __setTitle(title);
+      }
+    </script>
+  </head>
+  <body>
+    @@BEFORE_CONTENT@@
+    <main id="content">@@BODY_CONTENT@@</main>
+    @@AFTER_CONTENT@@
+  </body>
+</html>

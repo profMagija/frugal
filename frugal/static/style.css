@@ -1,0 +1,139 @@
+* {
+    box-sizing: border-box;
+}
+
+:root,
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    overscroll-behavior: none;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+
+    background-color: aliceblue;
+}
+
+header.main-header {
+    display: flex;
+    background-color: #0084ff;
+    color: white;
+    padding: 0 1em;
+}
+
+.title {
+    flex-grow: 1;
+}
+
+.user-info {
+    vertical-align: middle;
+    margin: auto 0;
+}
+
+.center-content {
+    flex-grow: 1;
+    display: flex;
+    justify-content: left;
+    gap: 20px;
+}
+
+main {
+    flex-grow: 1;
+    padding: 1em;
+}
+
+nav.main-nav {
+    background-color: #333;
+    color: white;
+}
+
+nav.main-nav ul {
+    display: flex;
+    flex-direction: column;
+    list-style-type: none;
+    padding: 0;
+}
+
+nav.main-nav li {
+    padding: 1em;
+    color: white;
+    font-weight: bold;
+}
+
+nav.main-nav li:hover {
+    background-color: #555;
+}
+
+nav.toolbar {
+    display: flex;
+    flex-direction: row;
+    gap: 0.25em;
+    margin: 0.25em 0;
+}
+
+button {
+    padding: 0.1em 0.5em;
+    border-radius: 0;
+    border: 1px solid black;
+}
+
+nav.toolbar button {
+    padding: 0.2em 0.7em;
+    font-size: 1em;
+}
+
+button.save {
+    padding: 0.2em 0.7em;
+    font-size: 1em;
+    background-color: rgb(201, 255, 201);
+}
+
+button.delete {
+    background-color: rgb(255, 196, 196);
+}
+
+
+table.data-table th,
+table.data-table td {
+    padding: 0.1em 0.5em;
+}
+
+table.data-table {
+    border-collapse: collapse;
+}
+
+table.data-table tr:nth-child(even) {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.search-bar input {
+    height: 100%;
+    vertical-align: bottom;
+}
+
+@media print {
+
+    .main-nav,
+    .user-info,
+    nav.toolbar {
+        display: none;
+    }
+
+    table.data-table {
+        border-collapse: collapse;
+    }
+
+    table.data-table th,
+    table.data-table td {
+        border-bottom: 1px solid black;
+    }
+
+    .page-split {
+        page-break-before: always;
+    }
+}
